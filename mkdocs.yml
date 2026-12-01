@@ -55,7 +55,7 @@ nav:
   - Администрирование: '!include ./admin/mkdocs.yml'
   - Интеграция: '!include ./integration/mkdocs.yml'
   - Кабинет ТСП: '!include ./user/mkdocs.yml'
-  - Примечания к выпуску: release-notes.md
+  - Release notes: release-notes.md
   - История изменений: changelog.md
 
 markdown_extensions:
