@@ -10,7 +10,8 @@ COPY . .
 ARG PLANTUML_SERVER=https://www.plantuml.com/plantuml
 ENV PLANTUML_SERVER=${PLANTUML_SERVER}
 RUN for p in admin integration; do (cd $p && mkdocs build -q -d /tmp/$p); done \
- && mkdocs build --strict -d /site
+ && mkdocs build --strict -d /site \
+ && mkdocs build --strict -f en/mkdocs.yml -d /site/en
 
 FROM nginx:1.27-alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf

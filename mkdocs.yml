@@ -91,3 +91,14 @@ plugins:
           css: ../../../assets/swagger/swagger-ui.css
 # Диаграммы PlantUML рендерятся сборкой подпроектов (см. run_the_docs и Dockerfile):
 # у каждого подпроекта свой плагин build_plantuml и своя папка docs/diagrams.
+
+extra:
+  # Переключатель языка в шапке сайта. Английская версия — отдельный проект en/,
+  # собирается в подпапку /en/ (см. .github/workflows/publish.yml).
+  alternate:
+    - name: Русский
+      link: !ENV [SITE_URL, '/']
+      lang: ru
+    - name: English
+      link: !ENV [SITE_URL_EN, '/en/']
+      lang: en

@@ -1,0 +1,88 @@
+# Английская версия сайта (выборка страниц). Собирается отдельно в подпапку /en/:
+#   mkdocs build -f en/mkdocs.yml -d site/en
+# Локальный просмотр: mkdocs serve -f en/mkdocs.yml -a 127.0.0.1:8002
+site_name: PayBridge B2B
+site_description: PayBridge B2B payment gateway documentation, a technical writer's demo project
+site_author: Ekaterina Kachalova
+site_url: !ENV [SITE_URL_EN, 'http://127.0.0.1:8002/']
+repo_url: !ENV [REPO_URL, '']
+copyright: Demo project. The product and the company are fictional.
+docs_dir: docs
+
+theme:
+  name: material
+  language: en
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: light blue
+      toggle:
+        icon: material/weather-night
+        name: Dark theme
+    - scheme: slate
+      primary: indigo
+      accent: light blue
+      toggle:
+        icon: material/weather-sunny
+        name: Light theme
+  features:
+    - navigation.instant
+    - navigation.tracking
+    # - navigation.tabs
+    # - navigation.sections
+    # - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.tabs.link
+    - toc.follow
+    - toc.integrate
+
+extra_css:
+  - stylesheets/extra.css
+
+nav:
+  - Home: index.md
+  - Integration:
+      - Outgoing payment: integration/outgoing.md
+      - Error codes: integration/errors.md
+  - Merchant portal:
+      - Issuing an invoice by link: user/payment-link.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - sane_lists
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - toc:
+      permalink: true
+      toc_depth: 3          # показывать заголовки до ### включительно; "2-3" — только ## и ###
+      title: On this page
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+
+plugins:
+  - search:
+      lang: en
+
+extra:
+  alternate:
+    - name: Русский
+      link: !ENV [SITE_URL, '/']
+      lang: ru
+    - name: English
+      link: !ENV [SITE_URL_EN, '/en/']
+      lang: en

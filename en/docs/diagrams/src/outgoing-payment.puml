@@ -1,0 +1,32 @@
+@startuml outgoing-payment
+!theme plain
+skinparam defaultFontName Arial
+skinparam shadowing false
+autonumber
+title Outgoing B2B payment via a payment link
+
+actor "Payer" as payer
+participant "Online banking" as dbo
+participant "Payment Service" as pay
+participant "NPS Connector" as npsc
+participant "NPN" as nps
+queue "NATS" as bus
+participant "Core banking" as abs
+
+payer -> dbo : Scans the QR code / opens the link
+dbo -> pay : GET /v1/payment-links/{linkId}
+pay --> dbo : Payee details, amount, purpose
+payer -> dbo : Confirms the payment
+dbo -> pay : POST /v1/payments\n(Idempotency-Key)
+pay -> abs : Reserve funds
+abs --> pay : OK
+pay --> dbo : 202 Accepted, status = PROCESSING
+pay -> npsc : Payment to send
+npsc -> nps : pacs.008 (signed)
+nps --> npsc : pacs.002, status ACCP
+npsc -> pay : Payment completed
+pay -> bus : Debit posting
+bus -> abs : Debit posting
+pay -> dbo : Webhook: status = COMPLETED
+dbo --> payer : Payment completed
+@enduml

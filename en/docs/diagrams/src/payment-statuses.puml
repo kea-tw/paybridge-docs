@@ -1,0 +1,20 @@
+@startuml payment-statuses
+!theme plain
+skinparam defaultFontName Arial
+skinparam shadowing false
+hide empty description
+title Payment status model
+
+[*] --> CREATED : POST /v1/payments
+CREATED --> PROCESSING : funds reserved
+CREATED --> REJECTED : insufficient funds
+PROCESSING --> COMPLETED : NPN confirmed
+PROCESSING --> REJECTED : NPN rejected
+PROCESSING --> UNKNOWN : no NPN response\nin 30 s
+UNKNOWN --> COMPLETED : reconciliation
+UNKNOWN --> REJECTED : reconciliation
+COMPLETED --> REFUNDED : refund
+COMPLETED --> [*]
+REJECTED --> [*]
+REFUNDED --> [*]
+@enduml
